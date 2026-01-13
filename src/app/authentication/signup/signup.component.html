@@ -1,0 +1,269 @@
+<section id="home" class="hero section">
+  <div class="container">
+    <div class="row align-items-center justify-content-between">
+      <div class="col-lg-7 order-2 order-lg-1">
+        <div class="hero-content">
+          <div class="hero-wrap">
+            <header>Sign-Up</header>
+            <div class="container-outer">
+              <form [formGroup]="signupForm">
+                <div class="page page-1" *ngIf="currentStep === 1">
+                  <!-- <div class="title">Basic Info</div> -->
+                  <div class="field">
+                    <div id="g_id_onload"></div>
+                  </div>
+                  <div style="margin-left: -120px;margin-bottom: 20px;">
+                    Or, register using your email id
+                  </div>
+
+                  <div class="field">
+                    <div class="label">First Name<span style="color: red;">*</span></div>
+                    <input type="text" formControlName="firstName" autocomplete="off" />
+                    <span
+                      *ngIf="signupForm.controls['firstName'].touched && signupForm.controls['firstName'].invalid"
+                      style="color:red;">
+                      &emsp;First Name is required
+                   </span>
+                  </div>
+                  <div class="field">
+                    <div class="label">Last Name<span style="color: red;">*</span></div>
+                    <input type="text" formControlName="lastName" autocomplete="off" />
+                    <span
+                      *ngIf="signupForm.controls['lastName'].touched && signupForm.controls['lastName'].invalid"
+                      style="color:red;">
+                      &emsp;Last Name is required
+                   </span>
+                  </div>
+                  <div class="field">
+                    <div class="label">Email Id<span style="color: red;">*</span></div>
+                    <input type="email" formControlName="email" autocomplete="off" />
+                    <span
+                      *ngIf="signupForm.controls['email'].touched && signupForm.controls['email'].invalid"
+                      style="color:red;">
+                      &emsp;Email is required
+                   </span>
+                  </div>
+                  <div class="field">
+                    <button type="button" (click)="next()" [disabled]="signupForm.get('firstName')?.invalid || signupForm.get('lastName')?.invalid || signupForm.get('email')?.invalid">Next</button>
+                  </div>
+                </div>
+
+                <div class="page page-2" *ngIf="currentStep === 2">
+                
+                  <div class="field">
+                    <div class="label">Email Id<span style="color: red;">*</span></div>
+                    <input type="email" formControlName="email" autocomplete="off" readonly/>
+                    <span
+                      *ngIf="signupForm.controls['email'].touched && signupForm.controls['email'].invalid"
+                      style="color:red;">
+                      &emsp;Email is required
+                   </span>
+                  </div>
+                  <div class="field">
+                    <div class="label">Password<span style="color: red;">*</span></div>
+                    <input type="password" formControlName="password" autocomplete="off" />
+                    <span
+                     *ngIf="signupForm.controls['password'].touched && signupForm.controls['password'].invalid"
+                     style="color:red;">
+                     &emsp;Password is required
+                    </span>
+                  </div>
+                  <div class="field">
+                    <div class="label">Confirm Password<span style="color: red;">*</span></div>
+                    <input type="password" formControlName="confirmPass" autocomplete="off" />
+                    <span *ngIf="signupForm.hasError('mismatch') && signupForm.controls['confirmPass'].touched" style="color:red;">
+                      &emsp;Passwords do not match
+                    </span>
+                  </div>
+                  <div class="field">
+                    <button type="button" (click)="prev()">Previous</button>&nbsp;&nbsp;
+                    <button type="button" (click)="submit()" [disabled]="signupForm.get('password')?.invalid || signupForm.get('confirmPass')?.invalid || signupForm.hasError('mismatch')"> 
+                    <span *ngIf="!isLoading">
+                      Sign Up
+                    </span>
+                    <span *ngIf="isLoading">
+                      <i class="fa fa-spinner fa-spin spinner-icon"></i>
+                    </span></button>
+                  </div>
+                </div> 
+              </form>
+             
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2">
+        <div class="hero-image">
+          <img alt="hero-image" src="assets/images/hero.svg" class="w-100 img-fluid" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+<!-- <section id="home" class="hero section">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <div class="hero-content">
+            <div class="hero-wrap">
+              <header>Sign-up Form</header>
+              <div class="progress-bar">
+                <div *ngFor="let step of steps; let i = index" class="step">
+                  <p [ngClass]="{'active': currentStep > i}">{{ step.label }}</p>
+                  <div class="bullet" [ngClass]="{'active': currentStep > i}">
+                    <span>{{ i + 1 }}</span>
+                  </div>
+                  <div class="check" [ngClass]="{'active': currentStep > i}">
+                    <i class="fas fa-check-circle"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="container-outer">
+                <form [formGroup]="signupForm">
+                  <div class="page page-1" *ngIf="currentStep === 1">
+                    <div class="title">Basic Info</div>
+                    <div class="field">
+                      <div class="label">First Name<span style="color: red;">*</span></div>
+                      <input type="text" formControlName="firstName" autocomplete="off" />
+                      <span
+                        *ngIf="signupForm.controls['firstName'].touched && signupForm.controls['firstName'].invalid"
+                        style="color:red;">
+                        &emsp;First Name is required
+                     </span>
+                    </div>
+                    <div class="field">
+                      <div class="label">Last Name<span style="color: red;">*</span></div>
+                      <input type="text" formControlName="lastName" autocomplete="off" />
+                      <span
+                        *ngIf="signupForm.controls['lastName'].touched && signupForm.controls['lastName'].invalid"
+                        style="color:red;">
+                        &emsp;Last Name is required
+                     </span>
+                    </div>
+                    <div class="field">
+                      <div class="label">Email Address<span style="color: red;">*</span></div>
+                      <input type="email" formControlName="email" autocomplete="off" />
+                      <span
+                        *ngIf="signupForm.controls['email'].touched && signupForm.controls['email'].invalid"
+                        style="color:red;">
+                        &emsp;Email is required
+                     </span>
+                    </div>
+                    <div class="field">
+                      <button type="button" (click)="next()" [disabled]="signupForm.get('firstName')?.invalid || signupForm.get('lastName')?.invalid || signupForm.get('email')?.invalid">Next</button>
+                    </div>
+                  </div>
+  
+                   <div class="page page-2" *ngIf="currentStep === 2">
+                    <div class="title">Contact Info</div>
+                    <div class="field">
+                      <div class="label">Email Address<span style="color: red;">*</span></div>
+                      <input type="email" formControlName="email" autocomplete="off" />
+                      <span
+                        *ngIf="signupForm.controls['email'].touched && signupForm.controls['email'].invalid"
+                        style="color:red;">
+                        &emsp;Email is required
+                     </span>
+                    </div>
+                    <div class="field">
+                      <div class="label">Phone Number<span style="color: red;">*</span></div>
+                      <input type="number" formControlName="phone" autocomplete="off" />
+                      <span
+                        *ngIf="signupForm.controls['phone'].touched && signupForm.controls['phone'].invalid"
+                        style="color:red;">
+                        &emsp;Phone number is upto 10 digits long
+                     </span>
+                    </div>
+                    <div class="field">
+                      <button type="button" (click)="prev()">Previous</button>&nbsp;&nbsp;
+                      <button type="button" (click)="next()" [disabled]="signupForm.get('email')?.invalid || signupForm.get('phone')?.invalid">Next</button>
+                    </div>
+                  </div> 
+  
+                  <div class="page page-3" *ngIf="currentStep === 3">
+                    <div class="title">Personal Info</div>
+                    <div class="field">
+                      <div class="label">Date of Birth<span style="color: red;">*</span></div>
+                      <input type="date" formControlName="dob" autocomplete="off" [max]="maxDate" />
+                      <span
+                        *ngIf="signupForm.controls['dob'].touched && signupForm.controls['dob'].invalid"
+                        style="color:red;">
+                        &emsp;Date of Birth is required
+                     </span>
+                    </div>
+                    <div class="field">
+                      <div class="label">Gender<span style="color: red;">*</span></div>
+                      <select formControlName="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="others">Prefer Not to Say</option>
+                      </select>
+                      <span
+                        *ngIf="signupForm.controls['gender'].touched && signupForm.controls['gender'].invalid"
+                        style="color:red;">
+                        &emsp;Gender is required
+                     </span>
+                    </div>
+                    <div class="field">
+                      <button type="button" (click)="prev()">Previous</button>&nbsp;&nbsp;
+                      <button type="button" (click)="next()" [disabled]="signupForm.get('dob')?.invalid || signupForm.get('gender')?.invalid">Next</button>
+                    </div>
+                  </div>
+  
+                  <div class="page page-4" *ngIf="currentStep === 4">
+                    <div class="title">Login Details</div>
+                    <div class="field">
+                      <div class="label">Username<span style="color: red;">*</span></div>
+                      <input type="text" formControlName="username" autocomplete="off" />
+                      <span
+                        *ngIf="signupForm.controls['username'].touched && signupForm.controls['username'].invalid"
+                        style="color:red;">
+                        &emsp;Username is required
+                     </span>
+                    </div>
+                    <div class="field">
+                      <div class="label">Password<span style="color: red;">*</span></div>
+                      <input type="password" formControlName="password" autocomplete="off" />
+                      <span
+                       *ngIf="signupForm.controls['password'].touched && signupForm.controls['password'].invalid"
+                       style="color:red;">
+                       &emsp;Password is required
+                    </span>
+                    </div>
+                    <div class="field">
+                      <button type="button" (click)="prev()">Previous</button>&nbsp;&nbsp;
+                      <button type="button" (click)="submit()" [disabled]="signupForm.get('username')?.invalid || signupForm.get('password')?.invalid">
+                        <span *ngIf="!isLoading">Submit</span>
+                        <span *ngIf="isLoading">
+                            <i class="fa fa-spinner fa-spin spinner-icon"></i>
+                          </span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+                <div *ngIf="currentStep === 5" class="page page-5">
+                  <div class="check final-check"><i class="fas fa-check-circle"></i></div>
+                  <h2>Thank you! <br />You have Successfully Signed up</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div class="hero-image">
+            <img alt="hero-image" src="assets/images/hero.svg" class="w-100 img-fluid" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+   -->

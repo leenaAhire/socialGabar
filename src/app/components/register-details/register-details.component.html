@@ -1,0 +1,102 @@
+<section id="home" class="hero section">
+    <div class="container">
+      <div class="row align-items-center justify-content-between">
+        <div class="col-lg-12 order-2 order-lg-1">
+          <div class="hero-content">
+            <div class="hero-wrap" style="max-width: 755px;">
+              <header>Register Details</header>
+              <div class="container-outer">
+                <form [formGroup]="registerDetailsForm">
+                  <div class="page page-1">
+                    
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="field">
+                          <div class="label">State<span style="color: red;">*</span></div>
+                          <select formControlName="state" (change)="getDistrictList(registerDetailsForm.get('state')?.value)">
+                            <option value="" disabled selected>Select State</option>
+                            <option *ngFor="let state of stateList" [value]="state.state_id">
+                              {{ state.state_name }}
+                            </option>
+                          </select>
+                          <span *ngIf="registerDetailsForm.controls['state'].touched && registerDetailsForm.controls['state'].invalid" style="color:red;">
+                            &emsp;State is required
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="field">
+                          <div class="label">District<span style="color: red;">*</span></div>
+                          <select formControlName="district" (change)="getCityList(registerDetailsForm.get('district')?.value)">
+                            <option value="" disabled selected>Select District</option>
+                            <option *ngFor="let district of districtList" [value]="district.district_id">
+                              {{ district.district_name }}
+                            </option>
+                          </select>
+                          <span *ngIf="registerDetailsForm.controls['district'].touched && registerDetailsForm.controls['district'].invalid" style="color:red;">
+                            &emsp;District is required
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+  
+                    <div class="row">
+                      <div class="col-md-6">
+                        <div class="field">
+                          <div class="label">City<span style="color: red;">*</span></div>
+                          <select formControlName="city">
+                            <option value="" disabled selected>Select City</option>
+                            <option *ngFor="let city of cityList" [value]="city.city_id">
+                              {{ city.city_name }}
+                            </option>
+                          </select>
+                          <span *ngIf="registerDetailsForm.controls['city'].touched && registerDetailsForm.controls['city'].invalid" style="color:red;">
+                            &emsp;City is required
+                          </span>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="field">
+                          <div class="label">Region<span style="color: red;">*</span></div>
+                          <select formControlName="region">
+                            <option value="" disabled selected>Select Region</option>
+                            <option value="East">East</option>
+                            <option value="West">West</option>
+                            <option value="North">North</option>
+                            <option value="South">South</option>
+                          </select>
+                          <span *ngIf="registerDetailsForm.controls['region'].touched && registerDetailsForm.controls['region'].invalid" style="color:red;">
+                            &emsp;Region is required
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+  
+                    <div class="field">
+                      <div class="label">Instragram Id<span style="color: red;">*</span></div>
+                      <input type="text" formControlName="instragramUser" autocomplete="off" />
+                      <span *ngIf="registerDetailsForm.controls['instragramUser'].touched && registerDetailsForm.controls['instragramUser'].invalid" style="color:red;">
+                        &emsp;Instragram Id Name is required
+                      </span>
+                    </div>
+  
+                    <div>
+                      <button type="button" (click)="submit()" [disabled]="registerDetailsForm.invalid">
+                        <span *ngIf="!isLoading">
+                        Save
+                      </span>
+                      <span *ngIf="isLoading">
+                        <i class="fa fa-spinner fa-spin spinner-icon"></i>
+                      </span></button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  
